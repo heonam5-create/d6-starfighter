@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>D6 스타파이터 — 한글판</title>
+<meta name="description" content="주사위 5개로 적 함대를 정확히 격파하는 1인용 SF 주사위 퍼즐 보드게임, D6 Starfighter 한글 디지털판">
+<!-- 카카오톡 링크 미리보기 (GitHub Pages 주소 기준) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="D6 스타파이터 — 한글판">
+<meta property="og:description" content="주사위 5개로 적 함대를 정확히 격파하라! 1인용 SF 주사위 퍼즐">
+<meta property="og:url" content="https://heonam5-create.github.io/d6-starfighter/">
+<meta property="og:image" content="https://heonam5-create.github.io/d6-starfighter/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1.2.2">
+</head>
+<body>
+<!-- 통일된 SF 벡터 아이콘 세트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-hull" viewBox="0 0 24 24"><path d="M12 2.8 19.5 6v6.2c0 4.3-3.1 7.6-7.5 9-4.4-1.4-7.5-4.7-7.5-9V6z" fill="currentColor"/></symbol>
+    <symbol id="i-atk" viewBox="0 0 24 24"><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v4.5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.5H4.5a3 3 0 0 0 3 4M17 5.5h2.5a3 3 0 0 1-3 4M12 13.5v3.5M8.5 20h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-alien" viewBox="0 0 64 64"><path d="M32 6C18 6 9 16 9 29c0 11 8 20 14 26 3 3 6 4 9 4s6-1 9-4c6-6 14-15 14-26C55 16 46 6 32 6z" fill="currentColor"/><path d="M14 27c6-1 12 2 14 9-7 1-13-3-14-9zM50 27c-6-1-12 2-14 9 7 1 13-3 14-9z" fill="#000"/><path d="M26 47h12" stroke="#000" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<canvas id="stars"></canvas>
+
+<!-- ===== 메인 메뉴 ===== -->
+<section id="scr-menu" class="screen active">
+  <div class="menu-wrap">
+    <div class="hero">
+      <div class="hero-art"><img src="img/title-ship.jpg" alt="" draggable="false"></div>
+      <div class="hero-title">
+        <h1><span class="t1">D6</span><span class="t2">STARFIGHTER</span></h1>
+        <p class="sub">D6 스타파이터 · 완전 한글판</p>
+      </div>
+    </div>
+    <div class="dice-band"><img src="img/dice-photo.jpg" alt="" draggable="false"></div>
+    <p class="tagline">“숫자 군단이 난데없이 나타나 모선을 순식간에 파괴했다.”<br>남은 건 당신의 전투기와 주사위 다섯 개뿐.</p>
+    <nav class="menu-btns">
+      <button class="mbtn primary" data-act="new">새 게임</button>
+      <button class="mbtn" data-act="continue" id="btn-continue">이어하기</button>
+      <div class="mrow2">
+        <button class="mbtn" data-act="guide">초보자 가이드</button>
+        <button class="mbtn" data-act="codex">카드 도감</button>
+      </div>
+      <div class="mrow2">
+        <button class="mbtn" data-act="rules">전체 규칙</button>
+        <button class="mbtn" data-act="settings">게임 설정</button>
+      </div>
+    </nav>
+    <p class="credit">원작 D6 Starfighter · 디자인 Michael Sewall · 비상업 팬 한글화<br>효과음 SpritePilot · Kenney (CC0) · 레이저 스프라이트 Sprites-Lasers-Bullets</p>
+  </div>
+</section>
+
+<!-- ===== 새 게임 준비 ===== -->
+<section id="scr-setup" class="screen">
+  <header class="bar"><button class="ibtn" data-act="back" aria-label="뒤로">‹</button><h2 id="setup-title">출격 준비</h2><button class="ibtn" data-act="random" title="무작위 구성" aria-label="무작위 구성"><svg class="ic"><use href="#i-dice"/></svg></button></header>
+  <div class="steps" id="setup-steps"></div>
+  <div class="setup-body" id="setup-body"></div>
+  <footer class="setup-foot">
+    <button class="mbtn small" id="setup-prev">이전</button>
+    <div class="loadout" id="loadout"></div>
+    <button class="mbtn small primary" id="setup-next">다음</button>
+  </footer>
+</section>
+
+<!-- ===== 전투 테이블 ===== -->
+<section id="scr-game" class="screen">
+  <div class="table" id="table">
+    <header class="hud">
+      <button class="ibtn sm" id="btn-pause" aria-label="메뉴"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="hud-item"><small>턴</small><b id="hud-turn">1</b></div>
+      <div class="hud-item hp"><small>선체 체력</small><b id="hud-hp">6/6</b><div class="hpbar"><i id="hud-hpbar"></i></div></div>
+      <div class="hud-item"><small>처치 카드</small><b id="hud-kills">0</b></div>
+      <button class="ibtn sm" id="btn-log" aria-label="전투 기록"><svg class="ic"><use href="#i-log"/></svg></button>
+    </header>
+
+    <div class="enemy-zone board">
+      <div class="zone-label"><span>적 함대</span><em id="enemy-info"></em></div>
+      <div class="enemy-top">
+        <div class="pile" id="pile-deck"><div class="pile-card back"></div><span class="pile-n" id="deck-n">0</span><small>적 덱</small></div>
+        <div class="slots" id="slots"></div>
+        <div class="pile" id="pile-discard"><div class="pile-card" id="discard-top"></div><span class="pile-n" id="disc-n">0</span><small>버림</small></div>
+      </div>
+    </div>
+
+    <div class="msgbar" id="msgbar"><div class="msg" id="msg">주사위를 굴리세요.</div><div class="msg-btns" id="msg-btns"></div></div>
+
+    <div class="player-zone board">
+      <div class="pcards" id="pcards"></div>
+    </div>
+
+    <div class="dice-tray" id="tray"></div>
+
+    <footer class="actions">
+      <button class="abtn" id="btn-nudge">±1 조정</button>
+      <button class="abtn big" id="btn-main">주사위 굴리기</button>
+      <button class="abtn" id="btn-help"><svg class="ic"><use href="#i-help"/></svg> 가이드</button>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== 초보자 가이드 ===== -->
+<section id="scr-guide" class="screen">
+  <header class="bar"><button class="ibtn" data-act="back" aria-label="뒤로">‹</button><h2>초보자 가이드</h2><button class="ibtn" data-act="tutorial" title="실전 튜토리얼" aria-label="실전 튜토리얼"><svg class="ic"><use href="#i-play"/></svg></button></header>
+  <nav class="guide-nav" id="guide-nav"></nav>
+  <div class="doc guide" id="guide-doc"></div>
+</section>
+
+<!-- ===== 전체 규칙 ===== -->
+<section id="scr-rules" class="screen">
+  <header class="bar"><button class="ibtn" data-act="back" aria-label="뒤로">‹</button><h2>전체 규칙</h2><span></span></header>
+  <div class="doc" id="rules-doc"></div>
+</section>
+
+<!-- ===== 카드 도감 ===== -->
+<section id="scr-codex" class="screen">
+  <header class="bar"><button class="ibtn" data-act="back" aria-label="뒤로">‹</button><h2>카드 도감</h2><span></span></header>
+  <div class="codex" id="codex"></div>
+</section>
+
+<!-- ===== 설정 ===== -->
+<section id="scr-settings" class="screen">
+  <header class="bar"><button class="ibtn" data-act="back" aria-label="뒤로">‹</button><h2>게임 설정</h2><span></span></header>
+  <div class="doc settings">
+    <label class="row"><span>전체 음소거</span><input type="checkbox" id="set-mute"></label>
+    <label class="row"><span>효과음 음량</span><input type="range" id="set-vol" min="0" max="1" step="0.05"></label>
+    <label class="row"><span>진동 (지원 기기)</span><input type="checkbox" id="set-vib"></label>
+    <label class="row"><span>애니메이션 속도</span><select id="set-speed"><option value="1">보통</option><option value="0.6">빠르게</option><option value="0.35">매우 빠르게</option></select></label>
+    <label class="row"><span>턴 종료 전 미사용 주사위 경고</span><input type="checkbox" id="set-warn"></label>
+    <button class="mbtn" id="set-tut">실전 튜토리얼 다시 보기</button>
+    <button class="mbtn danger" id="set-del">저장된 게임 삭제</button>
+    <p class="note">진행 상황은 행동할 때마다 이 기기의 브라우저에 자동 저장됩니다. 새로고침하거나 카카오톡을 닫았다 열어도 [이어하기]로 계속할 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ===== 오버레이 ===== -->
+<div id="fx"></div>
+<div class="coach" id="coach"><div class="coach-hole" id="coach-hole"></div><div class="coach-box" id="coach-box"></div></div>
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js?v=1.2.2"></script>
+<script src="js/engine.js?v=1.2.2"></script>
+<script src="js/audio.js?v=1.2.2"></script>
+<script src="js/fx.js?v=1.2.2"></script>
+<script src="js/ui.js?v=1.2.2"></script>
+</body>
+</html>
