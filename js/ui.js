@@ -807,10 +807,11 @@
     const dieEl = mode.die !== undefined ? diceEls.get(mode.die) : null;
     const r = E.fire(G, wid, mode.die, mode.slots); if (!r.ok) return err(r.err);
     busy = true; mode = null; renderMsg();
+    $$('.slot.targetable,.slot.disabled').forEach(el => el.classList.remove('targetable', 'disabled')); // 발사 순간 다른 칸의 조준 표시는 지우고, 맞을 칸만 남김
     if (dieEl) await consumeDie(dieEl, src);
     renderTray(); renderPCards();
     const src2 = document.querySelector(`.pc[data-id="${wid}"]`) || src;
-    await fireFx(w.key, src2, slotsEls);
+    await fireFx(w.key, src2, slotsEls, r.value);
     busy = false; after(); Tutorial.event('fire');
   }
   // 주사위가 무기 카드로 빨려 들어가는 연출 (소비)
@@ -823,12 +824,12 @@
       if (!g.animate) { g.remove(); return res(); }
       g.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 30}px) scale(1.2) rotate(120deg)`, opacity: 1, offset: .5 },
         { transform: `translate(${dx}px,${dy}px) scale(.3) rotate(260deg)`, opacity: 0 }], { duration: 380 * SET.speed, easing: 'cubic-bezier(.5,0,.7,1)' })
-        .onfinish = () => { g.remove(); FX.hitEl(target, 'blue'); res(); };
+        .onfinish = () => { g.remove(); res(); };
     });
   }
 
   // 무기마다 다른 발사 연출 (플레이어 = 푸른 계열)
-  async function fireFx(key, srcEl, targets) {
+  async function fireFx(key, srcEl, targets, value) {
     const S = FX.SPR, a0 = FX.center(srcEl); const a = { x: a0.x, y: a0.y - a0.h * .3 };
     const pts = targets.map(t => FX.center(t.querySelector('.stack') || t));
     vib(15);
@@ -848,10 +849,21 @@
       default: SFX.laser(); each(b => FX.bolt(a, b, { src: S.pBolt, w: 80 }));
     }
     await Promise.all(shots);
-    pts.forEach(b => FX.explosion(b.x, b.y, .55, 'blue'));
-    SFX.hit();
-    targets.forEach(t => FX.hitEl(t, 'blue'));
-    await sleep(220);
+    // 명중: 타격감 단계 (피해량·무기 종류)
+    const heavyW = ['x2missile', 'inverse', 'floorvortex', 'recursion'].includes(key);
+    const level = (value >= 7 || (heavyW && value >= 4)) ? 3 : value >= 4 || heavyW ? 2 : 1;
+    const kind = ['relativity', 'floorvortex'].includes(key) ? 'beam' : 'hit';
+    await FX.hitStop(40); // 아주 짧은 멈춤 → 묵직한 느낌
+    SFX.impact(level, kind); vib(level >= 3 ? [40, 20, 50] : level === 2 ? 30 : 15);
+    targets.forEach((t, i) => {
+      const stk = t.querySelector('.stack') || t; const b = pts[i];
+      FX.cardHit(stk, a, level);
+      FX.explosion(b.x, b.y, .35 + level * .2);
+      FX.splash(b.x, b.y - 6, value, level);
+    });
+    if (level >= 3) FX.shake($('#table'), false);
+    targets.forEach(t => t.classList.remove('targeted'));
+    await sleep(320);
   }
   function sparks(x, y, n) { FX.sparks(x, y, n); }
   function boom(x, y) { FX.explosion(x, y, 1); }

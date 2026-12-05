@@ -10,7 +10,9 @@
   const FILES = ['laser_s0', 'laser_s3', 'laser_s4', 'laser_l0', 'laser_l1', 'laser_l2', 'elaser0', 'elaser1', 'elaser2',
     'expl0', 'expl1', 'expl2', 'expl3', 'boom_big', 'boom_low', 'impact0', 'impact1', 'impact2', 'missile',
     'boss_rumble', 'tutorial', 'menu_move', 'sp_laser', 'sp_heavy', 'sp_raygun', 'sp_heal', 'sp_shielddown',
-    'sp_powerdown', 'sp_warp', 'sp_slide', 'sp_charge'];
+    'sp_powerdown', 'sp_warp', 'sp_slide', 'sp_charge',
+    // 무기 발사·명중 전용 (첨부 효과음을 겹쳐 편집: 발사음 + 반동 저음 / 금속 충격 + 폭발 꼬리 + 저음 쿵)
+    'fire_laser', 'fire_laser2', 'fire_beam', 'fire_heavy', 'fire_missile', 'fire_orb', 'hit_light', 'hit_mid', 'hit_heavy', 'hit_beam'];
 
   function ensure() {
     if (!ctx) {
@@ -102,12 +104,19 @@
     flip() { if (!throttle('flip', 70)) return; const t = ctx.currentTime; burst(t, 0.09, 0.14, 'bandpass', 1100, 0.7, 3000); },
     place() { if (!throttle('place', 70)) return; const t = ctx.currentTime; burst(t, 0.05, 0.14, 'lowpass', 600, 1); tone('sine', 140, 80, t, 0.08, 0.12); },
     // 플레이어 무기
-    laser() { if (!throttle('laser', 90)) return; play(pick(['laser_s0', 'laser_s3', 'laser_s4']), { gain: 0.75, voice: 'plaser', max: 2 }); },
-    beam() { if (!throttle('beam', 120)) return; play(pick(['laser_l0', 'laser_l1', 'laser_l2']), { gain: 0.7, voice: 'pbeam', max: 2 }); },
-    heavy() { if (!throttle('heavy', 150)) return; play('sp_heavy', { gain: 0.7, max: 1 }); },
-    plasma() { if (!throttle('plasma', 120)) return; play(pick(['laser_l0', 'laser_l2']), { gain: 0.6, r0: 0.8, r1: 0.88, voice: 'plasma', max: 2 }); },
-    blaster() { if (!throttle('blaster', 100)) return; play('sp_raygun', { gain: 0.55, max: 1 }); },
-    missile() { if (!throttle('missile', 120)) return; play('missile', { gain: 0.75, voice: 'missile', max: 2 }); },
+    laser() { if (!throttle('laser', 80)) return; play(pick(['fire_laser', 'fire_laser2']), { gain: 0.8, voice: 'plaser', max: 2 }); },
+    beam() { if (!throttle('beam', 120)) return; play('fire_beam', { gain: 0.85, voice: 'pbeam', max: 1 }); },
+    heavy() { if (!throttle('heavy', 150)) return; play('fire_heavy', { gain: 0.8, max: 1 }); },
+    plasma() { if (!throttle('plasma', 110)) return; play('fire_orb', { gain: 0.8, voice: 'plasma', max: 2 }); },
+    blaster() { if (!throttle('blaster', 90)) return; play('fire_laser2', { gain: 0.7, r0: 1.15, r1: 1.25, voice: 'blaster', max: 2 }); },
+    missile() { if (!throttle('missile', 120)) return; play('fire_missile', { gain: 0.85, voice: 'missile', max: 2 }); },
+    // 명중 타격음: 1 가벼움 · 2 중간 · 3 묵직함 (피해량·무기에 따라)
+    impact(level, kind) {
+      if (!throttle('impact' + level, 70)) return;
+      const name = kind === 'beam' ? 'hit_beam' : level >= 3 ? 'hit_heavy' : level === 2 ? 'hit_mid' : 'hit_light';
+      play(name, { gain: level >= 3 ? 0.95 : 0.85, r0: 0.96, r1: 1.04, voice: 'impact', max: 3 });
+      if (level >= 3) play('boom_low', { gain: 0.45, delay: 0.02, max: 1, voice: 'impactlow' });
+    },
     // 피격·폭발
     hit() { if (!throttle('hit', 90)) return; play(pick(['impact0', 'impact1', 'impact2']), { gain: 0.5, r0: 1.1, r1: 1.3, voice: 'ehit', max: 2 }); },
     explode() { if (!throttle('exp', 90)) return; play(pick(['expl0', 'expl1', 'expl2', 'expl3']), { gain: 0.85, voice: 'expl', max: 2 }); },

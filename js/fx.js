@@ -97,5 +97,26 @@
   }
   function shake(el, strong) { if (!el) return; el.classList.remove('shake', 'shake-strong'); void el.offsetWidth; el.classList.add(strong ? 'shake-strong' : 'shake'); setTimeout(() => el.classList.remove('shake', 'shake-strong'), 500); }
 
-  root.FX = { SPR, center, bolt, missile, beam, puff, sparks, flash, explosion, hitEl, shake, wait, setSpeed: s => { SPEED = s; } };
+  // 하스스톤식 피격: 맞은 방향으로 밀려났다가 탄성 있게 복귀 + 살짝 찌그러짐 (한 번만, 반복 깜빡임 없음)
+  function cardHit(el, from, level) {
+    if (!el || !el.animate) return;
+    const c = center(el); const dx0 = c.x - from.x, dy0 = c.y - from.y, L = Math.hypot(dx0, dy0) || 1;
+    const k = 5 + level * 4, dx = dx0 / L * k, dy = dy0 / L * k, r = (dx0 >= 0 ? 1 : -1) * (2 + level * 1.6);
+    el.animate([
+      { transform: 'none' },
+      { transform: `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${1 - .025 * level})`, offset: .14 },
+      { transform: `translate(${-dx * .35}px,${-dy * .35}px) rotate(${-r * .55}deg) scale(1.02)`, offset: .36 },
+      { transform: `translate(${dx * .14}px,${dy * .14}px) rotate(${r * .22}deg)`, offset: .58 },
+      { transform: `translate(${-dx * .05}px,${-dy * .05}px) rotate(${-r * .08}deg)`, offset: .78 },
+      { transform: 'none' }], { duration: (380 + level * 70) * SPEED, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+  // 피해 숫자 폭발 마크 (하스스톤의 피해 표시처럼 톱니 별 위에 숫자)
+  function splash(x, y, value, level) {
+    const d = document.createElement('div'); d.className = 'fx-splash lv' + level + (value <= 0 ? ' neg' : '');
+    d.innerHTML = `<span>${value > 0 ? '-' + value : value === 0 ? '0' : '+' + (-value)}</span>`;
+    d.style.left = x + 'px'; d.style.top = y + 'px'; layer().appendChild(d);
+    setTimeout(() => d.remove(), 1000 * SPEED);
+  }
+  function hitStop(ms) { return wait(ms); }
+  root.FX = { cardHit, splash, hitStop, SPR, center, bolt, missile, beam, puff, sparks, flash, explosion, hitEl, shake, wait, setSpeed: s => { SPEED = s; } };
 })(window);

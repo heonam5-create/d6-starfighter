@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 파일을 수정하면 VERSION 값을 올리세요 */
-const VERSION = 'd6sf-v1.2.3';
+const VERSION = 'd6sf-v1.3.0';
 const ASSETS = [
   './',
   "./css/style.css",
@@ -81,6 +81,16 @@ const ASSETS = [
   "./snd/expl1.mp3",
   "./snd/expl2.mp3",
   "./snd/expl3.mp3",
+  "./snd/fire_beam.mp3",
+  "./snd/fire_heavy.mp3",
+  "./snd/fire_laser.mp3",
+  "./snd/fire_laser2.mp3",
+  "./snd/fire_missile.mp3",
+  "./snd/fire_orb.mp3",
+  "./snd/hit_beam.mp3",
+  "./snd/hit_heavy.mp3",
+  "./snd/hit_light.mp3",
+  "./snd/hit_mid.mp3",
   "./snd/impact0.mp3",
   "./snd/impact1.mp3",
   "./snd/impact2.mp3",
