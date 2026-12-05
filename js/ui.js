@@ -1473,7 +1473,10 @@
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
     // 새 버전이 설치되면 한 번 자동 새로고침 (예전 캐시 파일이 남아 있지 않도록)
-    let reloaded = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded || (G && G.phase === 'action')) return; reloaded = true; location.reload(); });
+    // 이미 예전 버전이 깔려 있던 경우에만, 그리고 메뉴 화면일 때만 새로고침 (첫 방문·게임 중에는 절대 새로고침하지 않음)
+    const hadOld = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadOld || reloaded || G || !$('#scr-menu').classList.contains('active')) return; reloaded = true; location.reload(); });
   }
   // 테스트용 핸들
   window.__d6 = { get G() { return G; }, set G(v) { G = v; }, renderAll, enterGame, E, D };

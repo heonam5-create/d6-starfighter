@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 파일을 수정하면 VERSION 값을 올리세요 */
-const VERSION = 'd6sf-v1.2.2';
+const VERSION = 'd6sf-v1.2.3';
 const ASSETS = [
   './',
   "./css/style.css",
